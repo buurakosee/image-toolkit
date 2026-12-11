@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görsel Sıkıştırıcı & Dönüştürücü</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🖼️ Toplu Görsel Sıkıştırıcı &amp; Dönüştürücü</h1>
+    <p class="badge">🔒 Sunucuya yüklenmez · EXIF/konum verisi otomatik temizlenir</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="grid">
+        <label>Çıktı Formatı
+          <select id="format">
+            <option value="image/webp" selected>WebP (En küçük boyut)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG (Kayıpsız)</option>
+          </select>
+        </label>
+        <label>Kalite: <b id="q-val">82%</b>
+          <input type="range" id="quality" min="10" max="100" value="82">
+        </label>
+        <label>Maks. Genişlik (px, boş = orijinal)
+          <input type="number" id="max-w" placeholder="Örn: 1920" min="1">
+        </label>
+        <label>Maks. Yükseklik (px, boş = orijinal)
+          <input type="number" id="max-h" placeholder="Örn: 1080" min="1">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label class="drop" id="drop">
+        <input type="file" id="file-in" accept="image/*" multiple hidden>
+        <span>Görselleri buraya sürükleyin veya <b>seçmek için tıklayın</b> (JPG, PNG, WebP...)</span>
+      </label>
+
+      <div id="summary" class="summary" hidden>
+        <span id="sum-text"></span>
+        <div class="actions">
+          <button id="btn-zip" class="btn primary">⬇ Tümünü ZIP İndir</button>
+          <button id="btn-reprocess" class="btn">↻ Ayarları Yeniden Uygula</button>
+          <button id="btn-clear" class="btn">Temizle</button>
+        </div>
+      </div>
+
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <footer>© 2026 Burak Köse · Plate Medya Prodüksiyon · <a href="https://github.com/buurakosee/image-toolkit" target="_blank" rel="noopener">GitHub</a></footer>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
